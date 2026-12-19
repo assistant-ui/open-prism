@@ -1,4 +1,4 @@
-FROM node:26.13.0-slim AS base
+FROM node:26.15.1-slim@sha256:733cc443cf6497f7bbaa3e522c0367f36a806b53713eae68cbc28bfbc5e8849b AS base
 
 RUN npm install -g corepack@0.36.0 && corepack enable pnpm
 
