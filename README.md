@@ -27,6 +27,7 @@ cp apps/web/.env.example apps/web/.env.local
 
 # Configure your environment variables in apps/web/.env.local
 # - OPENAI_API_KEY: Your OpenAI API key
+# - NEXT_PUBLIC_CHAT_DISABLED: optional, "true" turns the AI assistant off
 # - LATEX_API_URL: URL to the LaTeX compilation service
 # - KV_REST_API_URL: KV REST API URL (for rate limiting)
 # - KV_REST_API_TOKEN: KV REST API token
@@ -70,6 +71,7 @@ Hono-based API for LaTeX compilation:
 2. Set root directory to `apps/web`
 3. Configure environment variables:
    - `OPENAI_API_KEY`
+   - `NEXT_PUBLIC_CHAT_DISABLED` (optional, `"true"` turns the AI assistant off)
    - `LATEX_API_URL`
    - `KV_REST_API_URL`
    - `KV_REST_API_TOKEN`

@@ -35,6 +35,7 @@ import rehypeKatex from "rehype-katex";
 import "katex/dist/katex.min.css";
 
 import { TooltipIconButton } from "@/components/assistant-ui/tooltip-icon-button";
+import { CHAT_DISABLED_MESSAGE, chatDisabled } from "@/lib/chat";
 import { cn } from "@/lib/utils";
 import { useDocumentStore } from "@/stores/document-store";
 import { useDocumentContext } from "@/hooks/use-document-context";
@@ -149,12 +150,38 @@ export function AIDrawer() {
           <ChevronDownIcon className="size-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
         </div>
 
-        <ThreadMessages />
-        <Composer />
+        {chatDisabled ? (
+          <ChatDisabledNotice />
+        ) : (
+          <>
+            <ThreadMessages />
+            <Composer />
+          </>
+        )}
       </ThreadPrimitive.Root>
     </div>
   );
 }
+
+const ChatDisabledNotice: FC = () => {
+  return (
+    <div className="flex flex-1 flex-col items-center justify-center gap-1 px-6 pb-6 text-center text-sm">
+      <p className="font-medium text-foreground">{CHAT_DISABLED_MESSAGE}</p>
+      <p className="text-muted-foreground">
+        To use it,{" "}
+        <a
+          href="https://github.com/assistant-ui/open-prism"
+          target="_blank"
+          rel="noreferrer"
+          className="underline underline-offset-2"
+        >
+          run Open-Prism yourself
+        </a>{" "}
+        with your own OpenAI API key.
+      </p>
+    </div>
+  );
+};
 
 const ThreadMessages: FC = () => {
   return (

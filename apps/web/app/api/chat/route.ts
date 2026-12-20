@@ -7,6 +7,7 @@ import {
   type ToolSet,
 } from "ai";
 import { NextResponse } from "next/server";
+import { CHAT_DISABLED_MESSAGE, chatDisabled } from "@/lib/chat";
 import { chatRatelimit, getIP } from "@/lib/ratelimit";
 
 export const maxDuration = 30;
@@ -45,6 +46,10 @@ Common tasks you help with:
 - Debugging LaTeX errors`;
 
 export async function POST(req: Request) {
+  if (chatDisabled) {
+    return NextResponse.json({ error: CHAT_DISABLED_MESSAGE }, { status: 503 });
+  }
+
   if (chatRatelimit) {
     const ip = getIP(req);
     const { success, limit, remaining, reset } = await chatRatelimit.limit(ip);
